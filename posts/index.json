@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "what-i-learned-today",
+    "title": "오늘 배운 것",
+    "date": "2026-12-27",
+    "description": "블로그를 만들며 알게 된 HTML, CSS, JavaScript의 역할"
+  },
+  {
+    "slug": "first-post",
+    "title": "첫 번째 글",
+    "date": "2026-12-26",
+    "description": "블로그를 열며, 새 글을 쓰는 방법을 정리합니다."
+  },
+  {
+    "slug": "markdown-guide",
+    "title": "마크다운 문법 안내",
+    "date": "2026-12-27",
+    "description": "이 블로그에서 쓸 수 있는 마크다운 문법을 모아 봤습니다."
+  }
+]

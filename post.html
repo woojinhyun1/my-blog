@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 블로그</title>
+  <link rel="icon" href="data:,">
+  <script>
+    // 화면이 깜빡이지 않도록 스타일보다 먼저 테마를 정한다.
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/post.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">내 블로그</a>
+    <button type="button" class="theme-toggle" id="theme-toggle">테마 전환</button>
+  </header>
+
+  <main>
+    <p id="status" role="status">글을 불러오는 중…</p>
+    <article id="post" hidden>
+      <header class="post-header">
+        <h1 id="post-title"></h1>
+        <time id="post-date"></time>
+      </header>
+      <div class="post-body" id="post-body"></div>
+    </article>
+    <nav><a class="back-link" href="index.html">← 목록으로</a></nav>
+    <noscript><p>글을 보려면 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+</body>
+</html>

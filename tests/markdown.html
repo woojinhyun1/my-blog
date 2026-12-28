@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>마크다운 파서 테스트</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    pre { white-space: pre-wrap; background: #f3f3f3; padding: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>마크다운 파서 테스트</h1>
+  <p id="summary">실행 중…</p>
+  <div id="failures"></div>
+
+  <script type="module">
+    import { renderMarkdown } from '../js/markdown.js';
+
+    // [이름, 입력, 기대 HTML]
+    const cases = [
+      ['제목', '## 제목', '<h2>제목</h2>'],
+      ['문단', '첫 줄\n둘째 줄\n\n다음', '<p>첫 줄\n둘째 줄</p>\n<p>다음</p>'],
+      ['줄바꿈', '하나  \n둘', '<p>하나<br>\n둘</p>'],
+      ['굵게와 조사', '**강조**입니다', '<p><strong>강조</strong>입니다</p>'],
+      ['기울임', '*a* 와 _b_', '<p><em>a</em> 와 <em>b</em></p>'],
+      ['중첩 강조', '*a **b** c*', '<p><em>a <strong>b</strong> c</em></p>'],
+      ['굵은 기울임', '***a***', '<p><strong><em>a</em></strong></p>'],
+      ['곱셈 기호', '2 * 3 * 4', '<p>2 * 3 * 4</p>'],
+      ['단어 속 밑줄', 'snake_case_name', '<p>snake_case_name</p>'],
+      ['이스케이프', '\\*별\\*', '<p>*별*</p>'],
+      ['링크', '[글](https://example.com/a_(b))', '<p><a href="https://example.com/a_(b)">글</a></p>'],
+      ['메일 링크', '[메일](mailto:a@example.com)', '<p><a href="mailto:a@example.com">메일</a></p>'],
+      ['이미지', '![설명](images/a.png)', '<p><img src="images/a.png" alt="설명" loading="lazy"></p>'],
+      ['인라인 코드', '`**a** <b>`', '<p><code>**a** &lt;b&gt;</code></p>'],
+      ['코드 블록', '```js\n# 제목 아님\n<b>\n```', '<pre><code class="language-js"># 제목 아님\n&lt;b&gt;</code></pre>'],
+      ['닫지 않은 코드 블록', '```\na', '<pre><code>a</code></pre>'],
+      ['목록', '- a\n- b', '<ul><li>a</li><li>b</li></ul>'],
+      ['순서 목록', '3. a\n4. b', '<ol start="3"><li>a</li><li>b</li></ol>'],
+      ['중첩 목록', '- a\n  - b\n    1. c\n- d', '<ul><li>a\n<ul><li>b\n<ol><li>c</li></ol></li></ul></li><li>d</li></ul>'],
+      ['빈 줄 있는 목록', '- a\n\n- b', '<ul><li>a</li><li>b</li></ul>'],
+      ['연도 문장', '올해는\n2026. 끝', '<p>올해는\n2026. 끝</p>'],
+      ['인용', '> a\n> - b', '<blockquote><p>a</p>\n<ul><li>b</li></ul></blockquote>'],
+      ['수평선', '---', '<hr>'],
+      ['표', '| a | b |\n|:-:|--:|\n| 1 | x\\|y |', '<div class="table-wrap"><table><thead><tr><th class="align-center">a</th><th class="align-right">b</th></tr></thead><tbody><tr><td class="align-center">1</td><td class="align-right">x|y</td></tr></tbody></table></div>'],
+      ['CRLF', '# a\r\n\r\nb\r\n', '<h1>a</h1>\n<p>b</p>'],
+      ['원시 HTML 차단', '<script>alert(1)</' + 'script>', '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>'],
+      ['javascript: 차단', '[x](javascript:alert(1))', '<p>x</p>'],
+      ['대소문자 섞은 스킴 차단', '[x](JaVaScRiPt:alert)', '<p>x</p>'],
+      ['data: 이미지 차단', '![x](data:text/html,a)', '<p>x</p>'],
+      ['속성 탈출 차단', '[x](https://a.com/"onmouseover="a)', '<p><a href="https://a.com/&quot;onmouseover=&quot;a">x</a></p>'],
+    ];
+
+    const failures = cases.flatMap(([name, input, expected]) => {
+      let actual;
+      try {
+        actual = renderMarkdown(input);
+      } catch (error) {
+        actual = String(error);
+      }
+      return actual === expected ? [] : [{ name, input, expected, actual }];
+    });
+
+    document.querySelector('#summary').textContent =
+      `${cases.length - failures.length}/${cases.length} 통과`;
+
+    for (const { name, input, expected, actual } of failures) {
+      const title = document.createElement('h2');
+      title.textContent = `실패: ${name}`;
+      const detail = document.createElement('pre');
+      detail.textContent = `입력: ${JSON.stringify(input)}\n기대: ${expected}\n실제: ${actual}`;
+      document.querySelector('#failures').append(title, detail);
+    }
+  </script>
+</body>
+</html>
