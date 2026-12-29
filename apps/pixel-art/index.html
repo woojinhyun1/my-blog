@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>픽셀 아트 에디터</title>
+  <meta name="description" content="16×16 격자에 도트를 찍어 그리고 PNG로 저장하는 그림 도구">
+  <link rel="icon" href="data:,">
+  <script>
+    // 화면이 깜빡이지 않도록 스타일보다 먼저 테마를 정한다.
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved !== 'dark' && saved !== 'light') {
+        saved = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = saved;
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <nav><a class="back-link" href="../../index.html">← 블로그로 돌아가기</a></nav>
+    <h1>픽셀 아트 에디터</h1>
+  </header>
+
+  <main>
+    <div class="grid" id="grid" role="application" tabindex="0" aria-label="16×16 그림 격자" aria-describedby="grid-help">
+      <canvas id="canvas" width="16" height="16" aria-hidden="true"></canvas>
+      <div class="cursor" id="cursor" aria-hidden="true" hidden></div>
+    </div>
+    <p class="visually-hidden" id="grid-help">방향키로 커서를 옮기고 Space나 Enter로 칠합니다. 지우려면 팔레트에서 지우개를 고르세요.</p>
+
+    <fieldset class="palette" id="palette">
+      <legend class="visually-hidden">색상 팔레트</legend>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="button" id="undo" aria-disabled="true">되돌리기</button>
+      <button type="button" class="button" id="clear" aria-disabled="true">전체 지우기</button>
+      <button type="button" class="button button-primary" id="save">PNG로 저장</button>
+    </div>
+    <p class="message" id="message" role="status"></p>
+
+    <p class="help">칸을 누르거나 끌어서 그리세요. 새로고침하면 그림이 사라집니다.</p>
+    <p class="visually-hidden" id="live" aria-live="polite"></p>
+    <noscript><p>그림을 그리려면 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+</body>
+</html>
