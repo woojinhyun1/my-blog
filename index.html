@@ -25,7 +25,24 @@
   </header>
 
   <main>
-    <h1 class="visually-hidden">글 목록</h1>
+    <h1 class="visually-hidden">웹앱과 글 목록</h1>
+
+    <section class="app-section" aria-labelledby="apps-heading">
+      <h2 class="section-title" id="apps-heading">웹앱</h2>
+      <ul class="app-list">
+        <li>
+          <a class="app-card" href="apps/2048/">
+            <img src="apps/2048/preview.svg" alt="" width="640" height="360">
+            <div class="app-card-body">
+              <h3>2048</h3>
+              <p>숫자 타일을 밀어 합쳐 2048을 만드는 퍼즐 게임</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <h2 class="section-title">글</h2>
     <p id="status" role="status">글 목록을 불러오는 중…</p>
     <ul class="post-list" id="post-list"></ul>
     <noscript><p>글을 보려면 JavaScript를 켜 주세요.</p></noscript>
